@@ -2,13 +2,10 @@ package br.com.petadoption.resource;
 
 import br.com.petadoption.entity.Usuario;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
+import jakarta.transaction.Transactional;
+import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
-
-import java.awt.*;
+import java.util.List;
 
 @ApplicationScoped
 @Path("/usuario")
@@ -18,7 +15,19 @@ public class UsuarioResource {
 
     @GET
     public List<Usuario>  findAll(){
-        return Usuario.findAll();
+        return Usuario.findAll().list();
 
     }
+
+    @Transactional
+    @POST
+    public Usuario cadastrar() { 
+        Usuario usuario = new Usuario();
+        usuario.nome = "Ana";
+        usuario.email = "ana@email.com";
+        usuario.telefone = "123456";
+        usuario.persist();
+        return usuario;
+    }
+
 }
