@@ -8,5 +8,5 @@ public class Pet extends PanacheEntity {
 
     public String nome;
     public String idade;
-    public String raça;
+    public String raca;
 }
